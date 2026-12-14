@@ -7,6 +7,9 @@ header { position:relative;min-width:0;margin:0;padding:0; }
 .panels { display:grid;grid-template-rows:minmax(0,1fr);min-width:0;min-height:0;overflow:hidden; }
 .panel { min-height:0;min-width:0;overflow:hidden;flex-direction:column; }
 main .panel .top { position:relative;flex:0 0 auto;min-height:0;margin:0;padding:1px 0 6px;overflow:visible; }
+/* Keep the usual card height while letting longer descriptions fit above the list. */
+main .panel .top .description { min-height:60px; }
+#hide-pad:checked~.panels .top .description { min-height:52px; }
 main .panel .pad { display:block;width:100%;max-width:480px;height:clamp(72px,min(43vw,25dvh),216px);margin:0 auto 6px;flex:none;overflow:visible; }
 main .panel .list { position:relative;flex:1 1 0;min-height:0;min-width:0;height:auto;margin:0;padding:0;overflow-x:hidden;overflow-y:auto;scroll-padding-bottom:env(safe-area-inset-bottom,0px);border:0; }
 main .panel .list-surface { padding:5px 7px calc(10px + env(safe-area-inset-bottom,0px));overflow:hidden; }
@@ -30,5 +33,6 @@ main .panel .list-surface { padding:5px 7px calc(10px + env(safe-area-inset-bott
 }
 @media(max-width:350px){ main{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px));} }
 @media(min-width:550px){ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));} }
+@media (max-height:520px){ main .panel .top .description{min-height:48px;} }
 @media (orientation:landscape) and (max-height:520px) and (min-width:540px){ main{max-width:1000px;gap:4px;} main .panel{flex-direction:row;gap:8px;align-items:stretch;} main .panel .top{flex:0 0 46%;max-width:46%;padding-bottom:0;} main .panel .pad{height:clamp(48px,24dvh,125px);} }
 @media (max-height:440px) and (orientation:portrait){ main .panel .pad{height:clamp(48px,20dvh,85px);} }
