@@ -1,0 +1,26 @@
+{
+  "id": "./rdr2-test-v30",
+  "name": "RDR2 — TEST",
+  "short_name": "RDR2 TEST",
+  "lang": "ru",
+  "description": "Шпаргалка управления RDR2 для геймпада PlayStation",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#d8b8a0",
+  "theme_color": "#d8b8a0",
+  "icons": [
+    {
+      "src": "../icon-light-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon-light-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
