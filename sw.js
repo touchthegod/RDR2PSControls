@@ -1,6 +1,6 @@
-// Release a54a2a13620912. Change the version with each release.
+// Release v26-safe-area-20261214. Change the version with each release.
 const PREFIX = 'rdr2-pwa:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'a54a2a13620912';
+const CACHE = PREFIX + 'v26-safe-area-20261214';
 const ASSETS = ["./", "./index.html", "./light.html", "./dark.html", "./pwa.js", "./manifest-light.webmanifest", "./manifest-dark.webmanifest", "./icon-light-180.png", "./icon-light-192.png", "./icon-light-512.png", "./icon-dark-180.png", "./icon-dark-192.png", "./icon-dark-512.png"];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
