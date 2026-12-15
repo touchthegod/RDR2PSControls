@@ -2,7 +2,7 @@
 html { width:100%;height:100%;margin:0;padding:0;overflow:hidden; }
 body { position:relative;width:100%;height:100%;height:100dvh;height:var(--visible-height,100dvh);min-height:0;margin:0;padding:0;overflow:hidden; }
 main { position:relative;width:100%;max-width:680px;height:100%;min-height:0;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr);gap:6px;overflow:hidden;
- padding:calc(env(safe-area-inset-top,0px) + 8px) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px)); }
+ padding:calc(env(safe-area-inset-top,0px) + 8px + var(--status-bar-clearance,0px)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px)); }
 header { position:relative;min-width:0;margin:0;padding:0; }
 .panels { display:grid;grid-template-rows:minmax(0,1fr);min-width:0;min-height:0;overflow:hidden; }
 .panel { min-height:0;min-width:0;overflow:hidden;flex-direction:column; }
@@ -18,18 +18,36 @@ main .panel .list-surface { padding:5px 7px calc(10px + env(safe-area-inset-bott
    visually transparent without changing the colour WebKit can sample. */
 .status-bar-sample { display:none; }
 @media (display-mode:standalone) {
- .status-bar-sample {
+ :root:not([data-status-bar="full-bleed"]) { --status-bar-color:#d6b49b; }
+ :root:not([data-status-bar="full-bleed"]):has(#night-theme:checked) { --status-bar-color:#3a100d; }
+
+ :root:not([data-status-bar="full-bleed"]) .status-bar-sample {
   display:block;
   position:fixed;
   inset:0 0 auto;
   height:11px;
   z-index:20;
   pointer-events:none;
-  background-color:#d6b49b;
+  background-color:var(--status-bar-color);
   -webkit-background-clip:text;
   background-clip:text;
  }
- :root:has(#night-theme:checked) .status-bar-sample { background-color:#3a100d; }
+
+ /* Match the system fill at the first page pixel, then reveal the existing artwork. */
+ :root:not([data-status-bar="full-bleed"]) body::before {
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:24px;
+  pointer-events:none;
+  background:linear-gradient(var(--status-bar-color) 1px, transparent);
+ }
+
+ /* The system does not expose the blur depth. Reserve up to 48px below an
+    exposed status bar. An edge without a top safe area needs no extra space. */
+ :root[data-status-bar="full-bleed"] {
+  --status-bar-clearance:min(48px, calc(env(safe-area-inset-top,0px) * 2));
+ }
 }
 @media(max-width:350px){ main{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px));} }
 @media(min-width:550px){ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));} }
