@@ -1,4 +1,4 @@
-"""Build the GitHub Pages preview with an installation screen and two icon choices."""
+"""Build the GitHub Pages preview or regenerate the production entry points."""
 
 import argparse
 import json
@@ -74,11 +74,46 @@ def build(pages_dir: Path, include_full_bleed: bool) -> None:
         write_variant(pages_dir / "rdr2-test-full-bleed", full_bleed=True)
 
 
+def build_production(pages_dir: Path) -> None:
+    """Keep the original Pages paths and stylesheet and script sources shared."""
+    launcher = (SOURCE / "install.html").read_text(encoding="utf-8")
+    app = (SOURCE / "index.html").read_text(encoding="utf-8")
+    app = replace_once(app, '<html lang="ru">', '<html lang="ru" data-storage-prefix="rdr2">')
+    for filename in SHARED_FILES:
+        app = replace_once(app, f'"./{filename}"', f'"./rdr2-test/{filename}"')
+
+    for icon, preview_path, app_id in (
+        ("light", "rdr2-test", "rdr2-app"),
+        ("dark", "rdr2-test-dark", "rdr2-app-dark"),
+    ):
+        launcher = replace_once(launcher, f'"./{preview_path}/"', f'"./{icon}.html"')
+        html = replace_once(app, '"./manifest.webmanifest"', f'"./manifest-{icon}.webmanifest"')
+        html = replace_once(html, '"../icon-light-180.png"', f'"./icon-{icon}-180.png"')
+        (pages_dir / f"{icon}.html").write_text(html, encoding="utf-8")
+
+        manifest = json.loads((SOURCE / "manifest.webmanifest").read_text(encoding="utf-8"))
+        manifest.update(id=f"./{app_id}", start_url=f"./{icon}.html")
+        for entry in manifest["icons"]:
+            entry["src"] = entry["src"].replace("../icon-light-", f"./icon-{icon}-")
+        (pages_dir / f"manifest-{icon}.webmanifest").write_text(
+            json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    (pages_dir / "index.html").write_text(launcher, encoding="utf-8")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages_dir", type=Path, help="Destination directory for the static site")
-    parser.add_argument(
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument(
         "--include-full-bleed", action="store_true", help="Also build the archived experiment"
     )
+    variants.add_argument(
+        "--production", action="store_true", help="Regenerate the root Pages entry points in the checkout"
+    )
     args = parser.parse_args()
-    build(args.pages_dir, args.include_full_bleed)
+    if args.production:
+        build_production(args.pages_dir)
+    else:
+        build(args.pages_dir, args.include_full_bleed)

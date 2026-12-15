@@ -1,14 +1,14 @@
 {
-  "id": "./rdr2-app",
-  "name": "RDR2 — Управление",
-  "short_name": "RDR2",
+  "id": "./rdr2-app-dark",
+  "name": "RDR2 PS",
+  "short_name": "RDR2 PS",
   "lang": "ru",
   "description": "Шпаргалка управления RDR2 для геймпада PlayStation",
   "start_url": "./dark.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#211410",
-  "theme_color": "#211410",
+  "background_color": "#d8b8a0",
+  "theme_color": "#d8b8a0",
   "icons": [
     {
       "src": "./icon-dark-192.png",

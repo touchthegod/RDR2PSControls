@@ -1,7 +1,13 @@
-// Release v28-responsive-20261214. Change the version with each release.
+// Change the cache version with each release.
 const PREFIX = 'rdr2-pwa:' + self.registration.scope + ':';
-const CACHE = PREFIX + 'v28-responsive-20261214';
-const ASSETS = ["./", "./index.html", "./light.html", "./dark.html", "./pwa.js", "./manifest-light.webmanifest", "./manifest-dark.webmanifest", "./icon-light-180.png", "./icon-light-192.png", "./icon-light-512.png", "./icon-dark-180.png", "./icon-dark-192.png", "./icon-dark-512.png"];
+const CACHE = PREFIX + 'v31-rdr2-ps';
+const ASSETS = [
+  "./", "./index.html", "./light.html", "./dark.html", "./pwa.js",
+  "./manifest-light.webmanifest", "./manifest-dark.webmanifest",
+  "./rdr2-test/appearance.css", "./rdr2-test/layout.css", "./rdr2-test/app.js", "./rdr2-test/pwa.js",
+  "./icon-light-180.png", "./icon-light-192.png", "./icon-light-512.png",
+  "./icon-dark-180.png", "./icon-dark-192.png", "./icon-dark-512.png",
+];
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
