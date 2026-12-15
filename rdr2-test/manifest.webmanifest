@@ -1,7 +1,7 @@
 {
   "id": "./rdr2-test-v30",
-  "name": "RDR2 — TEST",
-  "short_name": "RDR2 TEST",
+  "name": "RDR2 PS",
+  "short_name": "RDR2 PS",
   "lang": "ru",
   "description": "Шпаргалка управления RDR2 для геймпада PlayStation",
   "start_url": "./",

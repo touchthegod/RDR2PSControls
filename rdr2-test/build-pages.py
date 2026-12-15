@@ -17,29 +17,31 @@ def replace_once(html: str, original: str, replacement: str) -> str:
 
 def write_variant(
     destination: Path,
-    name: str,
-    short_name: str,
     *,
     icon: str = "light",
     full_bleed: bool = False,
 ) -> None:
     destination.mkdir(parents=True, exist_ok=True)
 
+    manifest = json.loads((SOURCE / "manifest.webmanifest").read_text(encoding="utf-8"))
+    manifest["id"] = f"./{destination.name}"
+
     html = (SOURCE / "index.html").read_text(encoding="utf-8")
-    apple_title = f'<meta name="apple-mobile-web-app-title" content="{short_name}">'
     if full_bleed:
+        original_title = f'<meta name="apple-mobile-web-app-title" content="{manifest["short_name"]}">'
+        manifest.update(name="RDR2 — Фон под часами", short_name="RDR2 ФОН")
         html = replace_once(
             html, '<html lang="ru">', '<html lang="ru" data-status-bar="full-bleed">'
         )
-        apple_title += '\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'
-    html = replace_once(
-        html, '<meta name="apple-mobile-web-app-title" content="RDR2 TEST">', apple_title
-    )
+        html = replace_once(
+            html,
+            original_title,
+            '<meta name="apple-mobile-web-app-title" content="RDR2 ФОН">\n'
+            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">',
+        )
     html = replace_once(html, "icon-light-180.png", f"icon-{icon}-180.png")
     (destination / "index.html").write_text(html, encoding="utf-8")
 
-    manifest = json.loads((SOURCE / "manifest.webmanifest").read_text(encoding="utf-8"))
-    manifest.update(id=f"./{destination.name}", name=name, short_name=short_name)
     for entry in manifest["icons"]:
         entry["src"] = entry["src"].replace("icon-light-", f"icon-{icon}-")
     (destination / "manifest.webmanifest").write_text(
@@ -67,14 +69,9 @@ def build(pages_dir: Path, include_full_bleed: bool) -> None:
 
     shutil.copyfile(SOURCE / "install.html", pages_dir / "index.html")
     (pages_dir / ".nojekyll").touch()
-    write_variant(
-        pages_dir / "rdr2-test-dark", "RDR2 — Тёмная иконка", "RDR2 Тёмная", icon="dark"
-    )
+    write_variant(pages_dir / "rdr2-test-dark", icon="dark")
     if include_full_bleed:
-        write_variant(
-            pages_dir / "rdr2-test-full-bleed", "RDR2 — Фон под часами", "RDR2 ФОН",
-            full_bleed=True,
-        )
+        write_variant(pages_dir / "rdr2-test-full-bleed", full_bleed=True)
 
 
 if __name__ == "__main__":
