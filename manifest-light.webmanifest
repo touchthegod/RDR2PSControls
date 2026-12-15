@@ -1,7 +1,7 @@
 {
   "id": "./rdr2-app",
-  "name": "RDR2 — Управление",
-  "short_name": "RDR2",
+  "name": "RDR2 PS",
+  "short_name": "RDR2 PS",
   "lang": "ru",
   "description": "Шпаргалка управления RDR2 для геймпада PlayStation",
   "start_url": "./light.html",
